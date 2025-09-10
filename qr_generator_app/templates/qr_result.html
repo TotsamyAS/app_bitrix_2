@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR-код готов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #27ae60;
+            margin-bottom: 30px;
+        }
+        .qr-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        .qr-image {
+            max-width: 300px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        .product-info {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e8f4fc;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .url-info {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fff3cd;
+            border-radius: 5px;
+            word-break: break-all;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>QR-код успешно создан!</h1>
+
+        <div class="product-info">
+            <h3>Информация о товаре:</h3>
+            <p><strong>Название:</strong> {{ product.NAME }}</p>
+            <p><strong>ID:</strong> {{ product.ID }}</p>
+            {% if product.CODE %}
+            <p><strong>Код:</strong> {{ product.CODE }}</p>
+            {% endif %}
+            {% if product.PRICE %}
+            <p><strong>Цена:</strong> {{ product.PRICE }} руб.</p>
+            {% endif %}
+        </div>
+
+        <div class="qr-container">
+            <h3>QR-код для товара:</h3>
+            <img src="data:image/png;base64,{{ qr_image }}" alt="QR Code" class="qr-image">
+            <p><small>Отсканируйте код для перехода на страницу товара</small></p>
+        </div>
+
+        <div class="url-info">
+            <h3>Ссылка для перехода:</h3>
+            <p>{{ product_url }}</p>
+            <small>Эта ссылка защищена криптографической подписью</small>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'generate_qr' %}" class="btn">
+                🎯 Создать еще один QR-код
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                ← На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>

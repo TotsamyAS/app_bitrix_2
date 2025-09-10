@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор QR-кодов для товаров Bitrix24</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin: 10px 0 0 0;
+        }
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .tech-stack span {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 5px 12px;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        .search-container {
+            position: relative;
+            margin: 30px 0;
+        }
+        #productSearch {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        #productSearch:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        #searchResults {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .search-result-item {
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        .search-result-item:hover {
+            background-color: #e8f4fc;
+        }
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        .product-id {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-left: 10px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        #selectedProduct {
+            display: none;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 100%);
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .feature h3 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+        .feature p {
+            color: #7f8c8d;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Приложение 2: Генератор QR-кодов</h1>
+        </div>
+
+
+        <form method="post" id="qrForm">
+            {% csrf_token %}
+
+            <div class="search-container">
+                <input type="text" id="productSearch" placeholder="Введите ID или название товара для поиска..." autocomplete="off">
+                <div id="searchResults"></div>
+            </div>
+
+            <input type="hidden" name="product_id" id="productId">
+            <input type="hidden" name="product_name" id="productName">
+
+            <div id="selectedProduct">
+                <strong>Выбран товар:</strong>
+                <span id="selectedProductName"></span>
+            </div>
+
+            <button type="submit" class="btn" id="generateBtn" disabled>
+                Сгенерировать защищенный QR-код
+            </button>
+        </form>
+
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        let searchTimeout;
+
+        $('#productSearch').on('input', function() {
+            clearTimeout(searchTimeout);
+            const searchTerm = $(this).val().trim();
+
+            if (searchTerm.length > 1) {
+                searchTimeout = setTimeout(function() {
+                    $.ajax({
+                        url: '{% url "search_products" %}',
+                        method: 'POST',
+                        data: {
+                            search: searchTerm,
+                            csrfmiddlewaretoken: '{{ csrf_token }}'
+                        },
+                        success: function(data) {
+                            if (data.products && data.products.length > 0) {
+                                let resultsHtml = '';
+                                data.products.forEach(product => {
+                                    resultsHtml += `
+                                        <div class="search-result-item"
+                                             onclick="selectProduct(${product.ID}, '${product.NAME.replace(/'/g, "\\'")}')">
+                                            <strong>${product.NAME}</strong>
+                                            <span class="product-id">ID: ${product.ID}</span>
+                                            ${product.CODE ? '<br><small>Код: ' + product.CODE + '</small>' : ''}
+                                            ${product.PRICE ? '<br><small>Цена: ' + product.PRICE + ' руб.</small>' : ''}
+                                        </div>
+                                    `;
+                                });
+                                $('#searchResults').html(resultsHtml).show();
+                            } else {
+                                $('#searchResults').hide();
+                            }
+                        },
+                        error: function() {
+                            $('#searchResults').hide();
+                        }
+                    });
+                }, 300);
+            } else {
+                $('#searchResults').hide();
+            }
+        });
+
+        // Скрываем результаты при клике вне поля
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.search-container').length) {
+                $('#searchResults').hide();
+            }
+        });
+    });
+
+    function selectProduct(id, name) {
+        $('#productId').val(id);
+        $('#productName').val(name);
+        $('#selectedProductName').text(name + ' (ID: ' + id + ')');
+        $('#selectedProduct').show();
+        $('#generateBtn').prop('disabled', false);
+        $('#productSearch').val('');
+        $('#searchResults').hide();
+    }
+    </script>
+</body>
+</html>
