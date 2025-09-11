@@ -18,7 +18,8 @@ from django.urls import path
 from qr_generator_app import views
 
 urlpatterns = [
-    path('', views.generate_qr_form, name='generate_qr'),
-    path('search/', views.search_products, name='search_products'),
+    path('', views.index, name='index'),
+    path('index_after', views.index_after, name='index_after'),
+    path('generate_qr_form', views.generate_qr_form, name='generate_qr_form'),
     path('product/<str:token>/', views.product_view, name='product_view'),
 ]

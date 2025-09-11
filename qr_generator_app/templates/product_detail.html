@@ -93,18 +93,18 @@
 <body>
     <div class="container">
         <div class="product-header">
-            <h1 class="product-title">{{ product.NAME }}</h1>
+            <h1 class="product-title">{{ product.name }}</h1>
             <span class="security-badge">Защищенная ссылка</span>
         </div>
 
-        {% if product.PREVIEW_PICTURE or product.DETAIL_PICTURE %}
-        <img src="{{ product.PREVIEW_PICTURE|default:product.DETAIL_PICTURE }}"
-             alt="{{ product.NAME }}"
+        {% if product.previewPicture or product.detailPicture %}
+        <img src="{{ product.previewPicture | default:product.detailPicture }}"
+             alt="{{ product.name }}"
              class="product-image"
-             onerror="this.style.display='none'; document.getElementById('noImage').style.display='block';">
+        >
         {% endif %}
 
-        <div id="noImage" class="no-image" style="display: {% if product.PREVIEW_PICTURE or product.DETAIL_PICTURE %}none{% else %}block{% endif %};">
+        <div id="noImage" class="no-image" style="display: {% if product.previewPicture or product.detailPicture %}none{% else %}block{% endif %};">
             Изображение товара отсутствует
         </div>
 
@@ -112,30 +112,21 @@
             <div class="detail-card">
                 <h3>Основная информация</h3>
                 <div class="property">
-                    <strong>ID товара:</strong> {{ product.ID }}
+                    <strong>ID товара:</strong> {{ product.id }}
                 </div>
                 {% if product.CODE %}
                 <div class="property">
-                    <strong>Артикул:</strong> {{ product.CODE }}
+                    <strong>Артикул:</strong> {{ product.code }}
                 </div>
                 {% endif %}
-                {% if product.PRICE %}
-                <div class="property">
-                    <strong>Цена:</strong> {{ product.PRICE }} руб.
-                </div>
-                {% endif %}
-                {% if product.CURRENCY %}
-                <div class="property">
-                    <strong>Валюта:</strong> {{ product.CURRENCY }}
-                </div>
-                {% endif %}
+
             </div>
 
             <div class="detail-card">
                 <h3>Описание</h3>
-                {% if product.DESCRIPTION %}
+                {% if product.detailText %}
                 <div class="property">
-                    {{ product.DESCRIPTION|safe }}
+                    {{ product.detailText|safe }}
                 </div>
                 {% else %}
                 <div class="property">
@@ -144,21 +135,11 @@
                 {% endif %}
             </div>
 
-            {% if product.PROPERTY_VALUES %}
-            <div class="detail-card">
-                <h3>⚙Характеристики</h3>
-                {% for prop_name, prop_value in product.PROPERTY_VALUES.items %}
-                <div class="property">
-                    <strong>{{ prop_name }}:</strong> {{ prop_value }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
         </div>
 
         <div style="text-align: center; margin-top: 30px;">
             <p>Эта страница доступна только по специальной QR-ссылке</p>
-            <a href="javascript:history.back()" class="back-link">← Вернуться назад</a>
+            <a href="javascript:history.back()" class="back-link">Вернуться назад</a>
         </div>
     </div>
 </body>

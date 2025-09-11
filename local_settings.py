@@ -21,8 +21,8 @@ APP_SETTINGS = LocalSettingsClass(
     app_name='qr_code_generator',
     salt='wefiewofioiI(IF(Eufrew8fju8ewfjhwkefjlewfjlJFKjewubhybfwybgybHBGYBGF',
     secret_key='wefewfkji4834gudrj.kjh237tgofhfjekewf.kjewkfjeiwfjeiwjfijewf',
-    application_bitrix_client_id='local.68c140d58dcb30.00576690',
-    application_bitrix_client_secret='767la8XaqRZhkmpxw1uxw9jmY9c1bthaX1nyTNLs3Kb6Fulpmq',
+    application_bitrix_client_id='local.68c1763166d091.93282460',
+    application_bitrix_client_secret='f8tOv0QOKS0JbpyJq5VprBFg0zkd0VJNejZv1Lu0z7O2CvUMnm',
     application_index_path='/',
 )
 

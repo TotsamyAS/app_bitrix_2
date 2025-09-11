@@ -76,14 +76,12 @@
 
         <div class="product-info">
             <h3>Информация о товаре:</h3>
-            <p><strong>Название:</strong> {{ product.NAME }}</p>
-            <p><strong>ID:</strong> {{ product.ID }}</p>
-            {% if product.CODE %}
-            <p><strong>Код:</strong> {{ product.CODE }}</p>
+            <p><strong>Название:</strong> {{ product.name }}</p>
+            <p><strong>ID:</strong> {{ product.id }}</p>
+            {% if product.code %}
+            <p><strong>Код:</strong> {{ product.code }}</p>
             {% endif %}
-            {% if product.PRICE %}
-            <p><strong>Цена:</strong> {{ product.PRICE }} руб.</p>
-            {% endif %}
+
         </div>
 
         <div class="qr-container">
@@ -99,13 +97,40 @@
         </div>
 
         <div style="margin-top: 30px;">
-            <a href="{% url 'generate_qr' %}" class="btn">
-                🎯 Создать еще один QR-код
-            </a>
-            <a href="{% url 'home' %}" class="btn btn-secondary">
-                ← На главную
+            <a href="{% url 'index_after' %}" class="btn btn-secondary">
+                На главную
             </a>
         </div>
     </div>
 </body>
 </html>
+
+<!--
+
+{'active': 'Y'
+, 'available': 'Y',
+ 'bundle': 'N',
+  'code': 'kniga_vlastelin_kolets_avtor_dzh_r_r_tolkin_19',
+   'createdBy': 1,
+    'dateActiveFrom': None,
+     'dateActiveTo': None,
+      'dateCreate': '2025-09-10T16:44:07+03:00',
+       'detailPicture': None,
+       'detailText': 'Книга &quot;Властелин Колец&quot;. Автор Дж. Р. Р. Толкин. Это эпическое произведение, которое стало классикой жанра фэнтези. История о борьбе добра и зла, дружбе, храбрости и самопожертвовании. Книга погружает читателя в удивительный мир Средиземья, полный магии, приключений и незабываемых персонажей.<br>\n<br>',
+       'detailTextType': 'html',
+       'iblockId': 15,
+       'iblockSection': None,
+       'iblockSectionId': None,
+       'id': 1,
+       'modifiedBy': 1,
+       'name': 'Книга "Властелин Колец". Автор Дж. Р. Р. Толкин. (1954)',
+        'previewPicture': None,
+        'previewText': None,
+        'previewTextType': 'text',
+        'property45': None,
+        'sort': 500,
+        'timestampX': '2025-09-10T16:45:42+03:00',
+        'type': 3,
+        'xmlId': '1'}
+
+-->

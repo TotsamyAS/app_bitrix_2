@@ -26,6 +26,8 @@ SECRET_KEY = 'django-insecure-c=8$lixkzm61)#s4an0h!ns*s^dql$!!bjf(=_-t2gx@0wz!i6
 DEBUG = True
 
 ALLOWED_HOSTS = []
+BITRIX_DOMAIN = 'b24-p202z0.bitrix24.ru'
+BITRIX_WEBHOOK_TOKEN = 'https://b24-p202z0.bitrix24.ru/rest/1/z2nlcu5ilj7v6mst/'
 
 CSRF_TRUSTED_ORIGINS = [
     'https://*.bitrix24.ru',
@@ -136,7 +138,7 @@ except ImportError:
     from warnings import warn
 
     warn('create local_settings.py')
-
+# ссылка на настройки доступа приложения https://b24-p202z0.bitrix24.ru/devops/edit/application/13/
 if not APP_SETTINGS:
     from integration_utils.bitrix24.local_settings_class import LocalSettingsClass
     APP_SETTINGS = LocalSettingsClass(
@@ -145,8 +147,8 @@ if not APP_SETTINGS:
         app_name='qr_code_generator',
         salt='df897hynj4b34u804b5n45bkl4b',
         secret_key='sfjbh40989034nk4j4389tfj',
-        application_bitrix_client_id='local.68c140d58dcb30.00576690',
-        application_bitrix_client_secret='767la8XaqRZhkmpxw1uxw9jmY9c1bthaX1nyTNLs3Kb6Fulpmq',
+        application_bitrix_client_id='local.68c1763166d091.93282460',
+        application_bitrix_client_secret='f8tOv0QOKS0JbpyJq5VprBFg0zkd0VJNejZv1Lu0z7O2CvUMnm',
         application_index_path='/',
     )
 

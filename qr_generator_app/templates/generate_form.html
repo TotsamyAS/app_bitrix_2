@@ -159,92 +159,24 @@
         </div>
 
 
-        <form method="post" id="qrForm">
+        <form method="post" action="{% url 'generate_qr_form' %}" id="qrForm">
             {% csrf_token %}
 
             <div class="search-container">
-                <input type="text" id="productSearch" placeholder="Введите ID или название товара для поиска..." autocomplete="off">
-                <div id="searchResults"></div>
+                <input type="text" id="productSearch" name="product_search_term" placeholder="Введите ID или название товара для поиска..." autocomplete="off">
             </div>
 
             <input type="hidden" name="product_id" id="productId">
             <input type="hidden" name="product_name" id="productName">
+            <input type="hidden" name="AUTH_ID" value="{{ request.bitrix_user_token.auth_id }}">
+            <input type="hidden" name="REFRESH_ID" value="{{ request.bitrix_user_token.refresh_id }}">
 
-            <div id="selectedProduct">
-                <strong>Выбран товар:</strong>
-                <span id="selectedProductName"></span>
-            </div>
-
-            <button type="submit" class="btn" id="generateBtn" disabled>
+            <button type="submit" class="btn" id="generateBtn">
                 Сгенерировать защищенный QR-код
             </button>
         </form>
 
     </div>
 
-    <script>
-    $(document).ready(function() {
-        let searchTimeout;
-
-        $('#productSearch').on('input', function() {
-            clearTimeout(searchTimeout);
-            const searchTerm = $(this).val().trim();
-
-            if (searchTerm.length > 1) {
-                searchTimeout = setTimeout(function() {
-                    $.ajax({
-                        url: '{% url "search_products" %}',
-                        method: 'POST',
-                        data: {
-                            search: searchTerm,
-                            csrfmiddlewaretoken: '{{ csrf_token }}'
-                        },
-                        success: function(data) {
-                            if (data.products && data.products.length > 0) {
-                                let resultsHtml = '';
-                                data.products.forEach(product => {
-                                    resultsHtml += `
-                                        <div class="search-result-item"
-                                             onclick="selectProduct(${product.ID}, '${product.NAME.replace(/'/g, "\\'")}')">
-                                            <strong>${product.NAME}</strong>
-                                            <span class="product-id">ID: ${product.ID}</span>
-                                            ${product.CODE ? '<br><small>Код: ' + product.CODE + '</small>' : ''}
-                                            ${product.PRICE ? '<br><small>Цена: ' + product.PRICE + ' руб.</small>' : ''}
-                                        </div>
-                                    `;
-                                });
-                                $('#searchResults').html(resultsHtml).show();
-                            } else {
-                                $('#searchResults').hide();
-                            }
-                        },
-                        error: function() {
-                            $('#searchResults').hide();
-                        }
-                    });
-                }, 300);
-            } else {
-                $('#searchResults').hide();
-            }
-        });
-
-        // Скрываем результаты при клике вне поля
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.search-container').length) {
-                $('#searchResults').hide();
-            }
-        });
-    });
-
-    function selectProduct(id, name) {
-        $('#productId').val(id);
-        $('#productName').val(name);
-        $('#selectedProductName').text(name + ' (ID: ' + id + ')');
-        $('#selectedProduct').show();
-        $('#generateBtn').prop('disabled', false);
-        $('#productSearch').val('');
-        $('#searchResults').hide();
-    }
-    </script>
 </body>
 </html>
